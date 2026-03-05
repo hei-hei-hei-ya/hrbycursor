@@ -1,0 +1,12 @@
+{
+  "name": "hr-lucky-draw-and-grouping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple front-end tool for HR to run lucky draw wheel and auto group people from CSV or pasted names.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HR 抽獎與分組工具</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>HR 抽獎與自動分組工具</h1>
+        <p>上傳或貼上名單，進行轉盤抽獎與自動分組。</p>
+      </header>
+
+      <main class="app-main">
+        <section class="panel panel-input">
+          <h2>名單匯入</h2>
+          <div class="input-row">
+            <label class="file-upload">
+              <input type="file" id="csvInput" accept=".csv" />
+              <span>上傳 CSV 名單</span>
+            </label>
+            <button id="downloadTemplateBtn" class="secondary-btn">
+              下載 CSV 範本
+            </button>
+          </div>
+          <div class="textarea-wrapper">
+            <label for="nameList">或貼上名單（每行一個人名）</label>
+            <textarea
+              id="nameList"
+              placeholder="例如：&#10;陳大文&#10;李小美&#10;張三"
+            ></textarea>
+          </div>
+          <div class="input-row">
+            <button id="applyNamesBtn" class="primary-btn">
+              套用名單
+            </button>
+            <span id="totalCount" class="info-text">目前總人數：0</span>
+          </div>
+        </section>
+
+        <section class="panel panel-lucky-draw">
+          <h2>轉盤抽獎</h2>
+          <div class="controls-row">
+            <label>
+              一次抽出人數
+              <input type="number" id="drawCount" min="1" value="1" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="allowRepeat" checked />
+              <span>可重複中獎</span>
+            </label>
+            <button id="startDrawBtn" class="primary-btn">
+              開始抽獎
+            </button>
+          </div>
+
+          <div class="wheel-container">
+            <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            <div class="wheel-center-indicator">▼</div>
+          </div>
+
+          <div class="result-area">
+            <h3>抽獎結果</h3>
+            <div id="drawResult" class="result-tags"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-grouping">
+          <h2>自動分組</h2>
+          <div class="controls-row">
+            <label>
+              每組人數
+              <input type="number" id="groupSize" min="2" value="4" />
+            </label>
+            <button id="groupBtn" class="primary-btn">
+              產生分組
+            </button>
+            <button id="downloadGroupsBtn" class="secondary-btn">
+              下載分組 CSV
+            </button>
+          </div>
+
+          <div class="groups-visual">
+            <div id="groupsContainer" class="groups-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 彈出視窗 -->
+      <div id="popupOverlay" class="popup-overlay hidden">
+        <div class="popup-dialog">
+          <div class="popup-header">
+            <h3 id="popupTitle">結果</h3>
+            <button
+              id="popupCloseBtn"
+              class="popup-close-btn"
+              aria-label="關閉視窗"
+            >
+              ×
+            </button>
+          </div>
+          <div id="popupBody" class="popup-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
